@@ -8,7 +8,7 @@ Autor: Miguel Alejandro Rosas Medina, 5.° A de secundaria, Colegio San Luis Mar
 
 ## Cómo completar la página
 
-- **Audios:** guarda tus grabaciones en la carpeta `audio/` con los nombres `caso1.mp3`, `caso2.mp3` y `caso3.mp3`. El botón «Escucha la historia» aparece solo cuando el archivo existe.
+- **Audios:** guarda tus grabaciones en la carpeta `audio/` con los nombres `caso1.m4a`, `caso2.m4a` y `caso3.m4a` (audio AAC; también sirven .mp3 si cambias la ruta en `index.html`). El botón «Escucha la historia» aparece solo cuando el archivo existe.
 - **Formulario y muro de mensajes:** pega los enlaces de Google Forms y Padlet en `config.js`. Sus tarjetas aparecen cuando el enlace no está vacío.
 
 ## Archivos
