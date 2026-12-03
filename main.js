@@ -101,11 +101,24 @@
   }
 
   // Compartir
-  var url = location.href.split("#")[0];
+  var url = "https://miguel-alejandro-rosas-medina.github.io/invisibles-para-el-estado/";
   var texto = "Invisibles para el Estado: tres casos reales de vulneración de derechos en el Perú. ";
+  var movil = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
   var wa = document.getElementById("share-wa");
   var fb = document.getElementById("share-fb");
-  if (wa) wa.href = "https://wa.me/?text=" + encodeURIComponent(texto + url);
+  if (wa) {
+    // api.whatsapp.com/send abre la lista de chats con el mensaje ya escrito, también en el celular
+    wa.href = "https://api.whatsapp.com/send?text=" + encodeURIComponent(texto + url);
+    if (movil) { wa.removeAttribute("target"); }
+  }
+  // En el celular, botón extra que abre el menú de compartir del teléfono
+  var nativo = document.getElementById("share-nativo");
+  if (nativo && navigator.share && movil) {
+    nativo.hidden = false;
+    nativo.addEventListener("click", function () {
+      navigator.share({ title: "Invisibles para el Estado", text: texto, url: url }).catch(function () {});
+    });
+  }
   if (fb) fb.href = "https://www.facebook.com/sharer/sharer.php?u=" + encodeURIComponent(url);
   var copiar = document.getElementById("share-copiar");
   if (copiar) copiar.addEventListener("click", function () {
