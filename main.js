@@ -120,25 +120,10 @@
     });
   }
   if (fb) {
+    // Enlace web normal al cuadro de compartir de Facebook, en una pestaña nueva
     fb.href = "https://www.facebook.com/sharer/sharer.php?u=" + encodeURIComponent(url);
-    // En el celular la app de Facebook abre sharer.php pero pierde la publicación.
-    // fb://facewebmodal abre el cuadro de compartir dentro de la app con el enlace ya cargado.
-    // Si la app no está instalada, se abre la versión móvil en el navegador.
-    if (movil) {
-      var web = "https://m.facebook.com/sharer.php?u=" + encodeURIComponent(url);
-      fb.removeAttribute("target");
-      fb.addEventListener("click", function (e) {
-        e.preventDefault();
-        var salio = false;
-        var marcar = function () { if (document.hidden) salio = true; };
-        document.addEventListener("visibilitychange", marcar);
-        location.href = "fb://facewebmodal/f?href=" + encodeURIComponent(web);
-        setTimeout(function () {
-          document.removeEventListener("visibilitychange", marcar);
-          if (!salio && !document.hidden) location.href = web;
-        }, 1500);
-      });
-    }
+    fb.setAttribute("target", "_blank");
+    fb.setAttribute("rel", "noopener");
   }
   var copiar = document.getElementById("share-copiar");
   if (copiar) copiar.addEventListener("click", function () {
