@@ -119,7 +119,25 @@
       navigator.share({ title: "Invisibles para el Estado", text: texto, url: url }).catch(function () {});
     });
   }
-  if (fb) fb.href = "https://www.facebook.com/sharer/sharer.php?u=" + encodeURIComponent(url);
+  if (fb) {
+    fb.href = "https://www.facebook.com/sharer/sharer.php?u=" + encodeURIComponent(url);
+    // En el celular la app de Facebook abre el enlace pero pierde la publicación.
+    // Por eso ahí se usa el menú de compartir del teléfono, donde se elige Facebook.
+    if (movil) {
+      fb.addEventListener("click", function (e) {
+        if (navigator.share) {
+          e.preventDefault();
+          navigator.share({ title: "Invisibles para el Estado", text: texto, url: url }).catch(function () {});
+        } else if (navigator.clipboard && navigator.clipboard.writeText) {
+          e.preventDefault();
+          navigator.clipboard.writeText(url).then(function () {
+            fb.textContent = "Enlace copiado: pégalo en Facebook";
+            setTimeout(function () { fb.textContent = "Facebook"; }, 4000);
+          }, function () { location.href = fb.href; });
+        }
+      });
+    }
+  }
   var copiar = document.getElementById("share-copiar");
   if (copiar) copiar.addEventListener("click", function () {
     var listo = function () { copiar.textContent = "Enlace copiado"; setTimeout(function () { copiar.textContent = "Copiar enlace"; }, 2500); };
