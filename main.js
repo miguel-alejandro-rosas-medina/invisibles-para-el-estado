@@ -121,20 +121,22 @@
   }
   if (fb) {
     fb.href = "https://www.facebook.com/sharer/sharer.php?u=" + encodeURIComponent(url);
-    // En el celular la app de Facebook abre el enlace pero pierde la publicación.
-    // Por eso ahí se usa el menú de compartir del teléfono, donde se elige Facebook.
+    // En el celular la app de Facebook abre sharer.php pero pierde la publicación.
+    // fb://facewebmodal abre el cuadro de compartir dentro de la app con el enlace ya cargado.
+    // Si la app no está instalada, se abre la versión móvil en el navegador.
     if (movil) {
+      var web = "https://m.facebook.com/sharer.php?u=" + encodeURIComponent(url);
+      fb.removeAttribute("target");
       fb.addEventListener("click", function (e) {
-        if (navigator.share) {
-          e.preventDefault();
-          navigator.share({ title: "Invisibles para el Estado", text: texto, url: url }).catch(function () {});
-        } else if (navigator.clipboard && navigator.clipboard.writeText) {
-          e.preventDefault();
-          navigator.clipboard.writeText(url).then(function () {
-            fb.textContent = "Enlace copiado: pégalo en Facebook";
-            setTimeout(function () { fb.textContent = "Facebook"; }, 4000);
-          }, function () { location.href = fb.href; });
-        }
+        e.preventDefault();
+        var salio = false;
+        var marcar = function () { if (document.hidden) salio = true; };
+        document.addEventListener("visibilitychange", marcar);
+        location.href = "fb://facewebmodal/f?href=" + encodeURIComponent(web);
+        setTimeout(function () {
+          document.removeEventListener("visibilitychange", marcar);
+          if (!salio && !document.hidden) location.href = web;
+        }, 1500);
       });
     }
   }
